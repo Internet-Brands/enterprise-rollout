@@ -59,7 +59,8 @@ _TREND_UP_RE   = re.compile(r"(?:\U0001F7E2\s*)?▲\s*(\+?\d+(?:\.\d+)?)")   # (
 _TREND_DOWN_RE = re.compile(r"(?:\U0001F534\s*)?▼\s*(-?\d+(?:\.\d+)?)")   # (🔴)? ▼ N
 _TREND_FLAT_RE = re.compile(r"(?:⚪\s*)?±\s*(\d+(?:\.\d+)?)")         # (⚪)? ± N
 _SPARK_UNICODE = "▁▂▃▄▅▆▇█"  # ▁▂▃▄▅▆▇█
-_SPARK_ASCII   = ".,-:=+*#"
+# No "*", "_" or "`": _inline() would read repeated bars as Markdown.
+_SPARK_ASCII   = ".,-:=+x#"
 _SPARK_RE      = re.compile(f"[{_SPARK_UNICODE}]{{2,}}")
 
 

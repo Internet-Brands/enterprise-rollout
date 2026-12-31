@@ -261,6 +261,11 @@ Reports before version 1.0.13 filtered files by modification date and could
 include older turns. Rerun for corrected totals and grades. A trend against an
 older report may reflect this scope fix rather than a change in your habits.
 
+Reports before version 1.0.15 counted some replies more than once, which
+overstated tokens, turns and estimated cost. Rerun for corrected figures,
+especially before using them in a budget request. Lower totals after updating
+are a correction, not a change in your usage.
+
 
 ### Step 5 (optional): Build the budget packet
 
