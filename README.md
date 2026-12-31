@@ -1,6 +1,6 @@
 # Enterprise Rollout
 
-This repository distributes internal Claude Code plugins across the company. It is a Claude Code **plugin marketplace**: Claude Code reads it, installs the plugins it lists, and keeps them up to date.
+This repository distributes Claude Code plugins across the company. It is a Claude Code **plugin marketplace**: Claude Code reads it, installs the plugins it lists, and keeps them up to date.
 
 | Plugin | Version | What it does |
 |---|---|---|
@@ -19,7 +19,7 @@ This repository distributes internal Claude Code plugins across the company. It 
 
 ## Quick start
 
-1. Connect to the VPN.
+1. Connect to the company VPN.
 2. Restart Claude Code. If IT manages your setup, the plugin installs by itself. If not, follow [Install it yourself](#install-it-yourself).
 3. In a Claude Code session, type `check my claude usage`.
 4. Open `User.pdf` for your coaching report. If you need a higher spend cap, attach `IT.pdf` to a HelpDesk ticket.
@@ -31,10 +31,9 @@ This repository distributes internal Claude Code plugins across the company. It 
 | Requirement | Why |
 |---|---|
 | Claude Code (terminal, or the **Code** tab of the desktop app) | Runs the plugin. The **Chat** tab does not support Claude Code plugins. |
-| Access to the `Internet-Brands` GitHub organization, authorized for single sign-on | Downloads the plugin from this repository |
 | Python 3 | Runs the analysis |
 | `reportlab` Python package | Creates the PDFs. Without it you still get the Markdown reports. |
-| VPN | Looks up your actual spend and commit data |
+| Company VPN | Looks up your actual spend and commit data |
 
 Install `reportlab` with:
 
@@ -63,8 +62,6 @@ IT can turn the plugin on for everyone through Claude Code managed settings. The
 }
 ```
 
-[managed-settings.json](skills/cc-coach/managed-settings.json) is the full version, which also covers the two internal GitLab marketplaces.
-
 ### Install it yourself
 
 Run these in a Claude Code session:
@@ -78,8 +75,6 @@ Run these in a Claude Code session:
 
 - **Terminal:** run `/plugin` and open the **Installed** tab. **Claude Code Token Coach** should be listed and enabled.
 - **Desktop app:** in the **Code** tab, click **+** next to the prompt box and choose **Plugins**.
-
-You may also see **Claude Code Token Coach 2**. That is the same plugin from another internal marketplace, and you only need one of them.
 
 ## Claude Code Token Coach
 
@@ -157,7 +152,7 @@ The coach never submits anything for you. The [user guide](skills/cc-coach/USER-
 ## Privacy
 
 - **Stays on your machine:** your session history, prompts, code and reports.
-- **Sent on each run:** your configured email and the billing month, to the internal Athena service. This looks up your spend and commit counts.
+- **Sent on each run:** your configured email and the billing month, to an internal company service. This looks up your spend and commit counts.
 - **Shared only by you:** reports go to IT only if you attach them to a ticket. Review `User.md` and `report.json` before sharing them, because they contain more detail than the IT report.
 
 ## Troubleshooting
@@ -165,7 +160,7 @@ The coach never submits anything for you. The [user guide](skills/cc-coach/USER-
 | Problem | What to do |
 |---|---|
 | The plugin is missing or shows an error | Connect to the VPN, then fully quit and reopen Claude Code. In the terminal, `/doctor` shows plugin errors. |
-| GitHub asks for a password or refuses access | Check that you can open this repository in a browser, then authorize your GitHub credentials for the `Internet-Brands` organization's single sign-on. |
+| GitHub refuses access when you push a change | You need write access to this repository. Sign in to GitHub again and authorize your login for the organization's single sign-on. Installing the plugin does not need this. |
 | `Authoritative spend unavailable` | Connect to the VPN and run the report again. |
 | No PDFs were created | Run `pip3 install reportlab`, then run the report again. |
 | `User.pdf` is missing but `IT.pdf` was created | Update to version 1.0.15 or later. Earlier versions could fail on the trend line. |
@@ -232,13 +227,7 @@ This check currently reports one known error: Claude Code reserves plugin names 
 4. Update the version in the table at the top of this README.
 5. Open a pull request to `main`. Users with automatic updates get the new version after it is merged.
 
-The coach is also published in two internal GitLab marketplaces. Make the same change in each one, but keep their own plugin names and managed settings:
-
-| Marketplace | Repository | Plugin name |
-|---|---|---|
-| `enterprise-rollout` | `github.com/Internet-Brands/enterprise-rollout` | `claude-code-token-coach` |
-| `webmd-internal-tools` | `gitlab.webmd.com/asterix/community-marketplace` | `claude-code-token-coach` |
-| `internetbrands-internal-tools` | `git.internetbrands.com/corp/ai/asterix/community-marketplace` | `claude-code-token-coach-2` |
+The coach is also published in other company marketplaces. Make the same change in each one, but keep their own plugin names and managed settings.
 
 ### Add another plugin
 
@@ -247,8 +236,8 @@ The coach is also published in two internal GitLab marketplaces. Make the same c
 3. Add it to the table at the top of this README.
 4. To install it for everyone, ask IT to add it to `enabledPlugins` in managed settings.
 
-Never commit passwords, tokens or generated reports.
+**This repository is public.** Never commit passwords, tokens, generated reports, internal addresses or people's names.
 
 ## Help
 
-Ask in the [Google Chat support space](https://chat.google.com/room/AAAALy0lfXE?cls=7). Include your operating system, whether you are on the VPN, the plugin name and the exact error text.
+Contact your IT HelpDesk or the team that maintains this plugin. Include your operating system, whether you are on the VPN, the plugin name and the exact error text. Do not post reports or company information in public GitHub issues.
