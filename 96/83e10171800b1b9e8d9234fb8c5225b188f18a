@@ -1,0 +1,19 @@
+README.md
+  s_d2de99c04b6aed::t_065ad73c0ee20b 3,22,36,155,163,230,239,243
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.8.0",
+  "base_commit_sha": "9683e10171800b1b9e8d9234fb8c5225b188f18a",
+  "prompts": {},
+  "sessions": {
+    "s_d2de99c04b6aed": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "2dd113d5-737f-4abe-8dbe-79693dbeb823",
+        "model": "claude-opus-5-6"
+      },
+      "human_author": "Modupe Akanni <modupe775@gmail.com>"
+    }
+  }
+}
