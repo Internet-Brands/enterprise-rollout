@@ -55,6 +55,8 @@ Key fields the analyzer relies on (all confirmed present):
 - `type` discriminates `user` / `assistant` / `system` entries.
 - `assistant` entries carry `message.usage` (`input_tokens`, `output_tokens`,
   `cache_creation_input_tokens`, `cache_read_input_tokens`) and `message.model`.
+  A reply can span several entries that share `message.id` and repeat its usage;
+  the analyzer merges them and counts each reply once.
 - `message.content` blocks: `text`, `thinking`, `tool_use` (`{id,name,input}`),
   and `tool_result` (`{tool_use_id,content,is_error}`) inside later `user` entries.
 - `cwd` and `gitBranch` on each entry → which **repo/branch** the work happened in.
@@ -367,4 +369,6 @@ Run the offline model-fit regression checks from the skill directory:
 They cover version prices, the Haiku prompt-size boundary, unknown effort,
 subagent aggregation, unscored fit findings and concise output with full reports. Timestamp-window tests also cover old
 turns in active sessions, subagents, restored files, boundaries and scoped runs.
+Reply-usage tests check that a reply saved across several lines is counted once.
+PDF trend tests check that repeated bars in the trend line render (needs reportlab).
 No live billing or commit API calls are made by these tests.

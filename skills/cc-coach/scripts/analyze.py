@@ -12,6 +12,8 @@ Data source (confirmed):
   - type=="assistant" entries carry message.usage with:
         input_tokens, output_tokens,
         cache_creation_input_tokens, cache_read_input_tokens
+    One reply can span several lines that share message.id and repeat its usage;
+    iter_replies() merges them so each reply is counted once
   - message.content holds blocks: text | thinking | tool_use | tool_result
   - tool_use:   {id, name, input}
   - tool_result (inside a later type=="user" entry): {tool_use_id, content, is_error}
@@ -210,6 +212,38 @@ def iter_scoped_lines(path, s, window_start=None, window_end=None):
         if branch:
             entry.setdefault("gitBranch", branch)
         yield entry
+
+
+def iter_replies(path, s, window_start=None, window_end=None):
+    """Yield scoped entries with each assistant reply merged into one entry.
+
+    Claude Code writes one line per content block and repeats the whole reply's
+    usage on every line, so counting lines multiplies tokens, cost and turns.
+    Lines sharing a message.id are merged where the reply starts: all content
+    blocks are kept and the last recorded usage (the most complete) is used.
+    Lines without an id stay separate.
+    """
+    entries, replies = [], {}
+    for entry in iter_scoped_lines(path, s, window_start, window_end):
+        msg = entry.get("message") or {}
+        mid = msg.get("id") if entry.get("type") == "assistant" else None
+        if mid and mid in replies:
+            reply = replies[mid]
+            if isinstance(msg.get("content"), list):
+                reply["content"].extend(msg["content"])
+            if msg.get("usage"):
+                reply["usage"] = msg["usage"]
+            # The merged entry keeps its start time; still record when it ended.
+            ts = parse_ts(entry.get("timestamp"))
+            if ts:
+                s.last_ts = ts if s.last_ts is None else max(s.last_ts, ts)
+            continue
+        if mid:
+            content = msg.get("content")
+            replies[mid] = dict(msg, content=list(content) if isinstance(content, list) else [])
+            entry["message"] = replies[mid]
+        entries.append(entry)
+    yield from entries
 
 
 # ----------------------------------------------------------------------------
@@ -448,7 +482,7 @@ def analyze_files(files, window_start=None, window_end=None):
         read_paths = set()
         toolid_to_meta = {}  # tool_use_id -> {"name":..., "is_read":bool}
 
-        for entry in iter_scoped_lines(path, s, window_start, window_end):
+        for entry in iter_replies(path, s, window_start, window_end):
             if not included:
                 s.sessions += 1
                 s.main_files.append(path)
@@ -650,7 +684,7 @@ def fold_subagent_tokens(subagent_files, s, window_start=None, window_end=None):
         included = False
         current_repo = "(unknown)"
 
-        for entry in iter_scoped_lines(path, s, window_start, window_end):
+        for entry in iter_replies(path, s, window_start, window_end):
             if not included:
                 s.subagent_sessions += 1
                 s.subagent_files.append(path)
